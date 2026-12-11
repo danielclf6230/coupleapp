@@ -15,9 +15,14 @@ const app = express();
 
 app.use(
   cors({
-    origin: ["http://localhost:3000", "https://danielandkristen.vercel.app"],
+    origin: [
+      "http://localhost:3000",
+      "https://danielandkristen.vercel.app",
+      "https://www.daniel-kristen.com",
+      "https://daniel-kristen.com",
+    ],
     credentials: true,
-  })
+  }),
 );
 
 app.use(express.json());
@@ -29,7 +34,10 @@ app.get("/", (req, res) => res.send("✅ API is running"));
 // ✅ Route handlers
 app.use("/api/auth", authRoutes);
 app.use("/api", requireAuth(db));
-app.use("/api", (_req, res, next) => { res.set("Cache-Control", "no-store"); next(); });
+app.use("/api", (_req, res, next) => {
+  res.set("Cache-Control", "no-store");
+  next();
+});
 app.use("/api/users", userRoutes);
 app.use("/api/album", albumRoutes);
 app.use("/api/movies", moviesRoutes);
