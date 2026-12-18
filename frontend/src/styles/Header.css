@@ -99,25 +99,6 @@
   flex-wrap: nowrap; /* Prevent wrapping */
 }
 
-/* Avatar wrapper containers for animation */
-.avatar-left,
-.avatar-right {
-  opacity: 0;
-  padding-bottom: 0;
-  animation-duration: 1s;
-  animation-fill-mode: forwards;
-}
-
-.avatar-left {
-  animation-name: fadeInLeft;
-  animation-delay: 0.3s;
-}
-
-.avatar-right {
-  animation-name: fadeInRight;
-  animation-delay: 0.3s;
-}
-
 /* Avatar images */
 .avatars img {
   width: 168px;
@@ -136,29 +117,6 @@
 .avatars img:hover {
   animation: bounce 0.8s ease;
   box-shadow: 0 0 20px #ffd54f;
-}
-
-/* Keyframe animations */
-@keyframes fadeInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-60px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(60px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
 }
 
 .days-together-text {

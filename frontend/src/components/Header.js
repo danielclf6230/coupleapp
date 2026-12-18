@@ -38,15 +38,16 @@ export default function Header() {
     }
   };
 
-  const fetchAvatars = useCallback(async () => {
+  const fetchAvatars = useCallback(() => {
+    const loadAvatar = async (id, setAvatar) => {
       try {
-        const res1 = await axios.get(`${baseURL}/api/users/1`);
-        const res3 = await axios.get(`${baseURL}/api/users/3`);
-        setAvatarLeft(res1.data.avatarUrl);
-        setAvatarRight(res3.data.avatarUrl);
+        const { data } = await axios.get(baseURL + "/api/users/" + id);
+        setAvatar(data.avatarUrl);
       } catch (err) {
-        console.error("Fetch avatars failed:", err);
+        console.error("Fetch avatar failed:", err);
       }
+    };
+    return Promise.all([loadAvatar(1, setAvatarLeft), loadAvatar(3, setAvatarRight)]);
   }, []);
   useEffect(() => { fetchAvatars(); }, [fetchAvatars]);
   useImageRefresh(fetchAvatars);
@@ -106,6 +107,7 @@ export default function Header() {
               <label htmlFor="avatar-left">
                 <img
                   src={avatarLeft}
+                  fetchPriority="high"
                   alt="user 1"
                   className="clickable-avatar"
                 />
@@ -140,6 +142,7 @@ export default function Header() {
               <label htmlFor="avatar-right">
                 <img
                   src={avatarRight}
+                  fetchPriority="high"
                   alt="user 3"
                   className="clickable-avatar"
                 />

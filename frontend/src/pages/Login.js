@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { preload } from "react-dom";
 import axios from "../api";
 import { useNavigate } from "react-router-dom";
 import "../styles/Login.css";
@@ -26,6 +27,9 @@ export default function Login() {
       );
       localStorage.setItem("user", JSON.stringify(res.data));
 
+      if (res.data.avatarUrl) {
+        preload(res.data.avatarUrl, { as: "image", fetchPriority: "high" });
+      }
       navigate("/album");
     } catch (err) {
       alert(err.response?.data?.message || "Login failed");

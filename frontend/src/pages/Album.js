@@ -44,13 +44,11 @@ const Album = () => {
         Number(b.name.trim().toLowerCase() === "movie time")
       );
       setAlbums(orderedAlbums);
-      if (!selectedAlbumId && res.data.length > 0) {
-        setSelectedAlbumId(orderedAlbums[0].id);
-      }
+      setSelectedAlbumId(current => current || orderedAlbums[0]?.id || "");
     } catch (err) {
       console.error("Error fetching albums:", err);
     }
-  }, [selectedAlbumId]);
+  }, []);
 
   useEffect(() => {
     fetchPhotos();
@@ -262,13 +260,14 @@ const Album = () => {
                     !selectedAlbumId ||
                     Number(photo.album_id) === Number(selectedAlbumId),
                 )
-                .map((photo) => (
+                .map((photo, index) => (
                   <div key={photo.id} className="album-card">
                     <div className="album-image-wrapper">
                       <img
                         src={photo.a_img}
                         alt="memory"
-                        loading="lazy"
+                        loading={index < 4 ? "eager" : "lazy"}
+                        fetchPriority={index < 4 ? "high" : "auto"}
                         decoding="async"
                         onClick={() => setPreviewImg(photo.id)}
                         style={{ cursor: "pointer" }}
