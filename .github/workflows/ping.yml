@@ -1,8 +1,6 @@
-name: Keep Render Alive
+name: Check Coupleapp manually
 
 on:
-  schedule:
-    - cron: "*/10 * * * *" # Every 5 minutes UTC
   workflow_dispatch:
 
 jobs:
@@ -10,4 +8,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Curl to Render
-        run: curl -s https://couplebackend.onrender.com
+        run: curl -fsS --max-time 90 https://tools-backend-v3um.onrender.com/couple/
